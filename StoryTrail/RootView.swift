@@ -87,11 +87,20 @@ struct ToursView: View {
                         }
                     }
 
-                    HomeInfoRow(
-                        icon: "arrow.down.circle.fill",
-                        title: "Explore offline",
-                        detail: "Download your tour before you go. No mobile data needed while exploring."
-                    )
+                    VStack(spacing: 0) {
+                        HomeInfoRow(
+                            icon: "books.vertical.fill",
+                            title: "Expert research quality",
+                            detail:
+                                "Carefully researched stories that bring Victoria's people, places and history to life."
+                        )
+                        Divider().overlay(TrailColor.line)
+                        HomeInfoRow(
+                            icon: "arrow.down.circle.fill",
+                            title: "Explore offline",
+                            detail: "Download your tour before you go. No mobile data needed while exploring."
+                        )
+                    }
                     .overlay(alignment: .top) { Divider().overlay(TrailColor.line) }
                     .padding(.top, 8)
                 }
