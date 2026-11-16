@@ -390,7 +390,7 @@ struct CompactTourCard: View {
     private var displayMetadata: String {
         switch tour.id {
         case "old-town":
-            "60 min · 1.2 km"
+            "65 min · 12 stops"
         case "james-bay":
             "90 min · 2.1 km"
         case "beacon-hill":
