@@ -158,7 +158,7 @@ private struct HowItWorksButton: View {
         }
         .foregroundStyle(TrailColor.coral)
         .padding(.horizontal, 20)
-        .padding(.vertical, 18)
+        .padding(.vertical, 15)
         .frame(maxWidth: .infinity, minHeight: 64)
         .background(TrailColor.paper, in: RoundedRectangle(cornerRadius: TrailShape.button))
         .contentShape(RoundedRectangle(cornerRadius: TrailShape.button))
