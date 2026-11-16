@@ -386,7 +386,7 @@ struct CompactTourCard: View {
     private var displaySubtitle: LocalizedStringResource {
         switch tour.id {
         case "inner-harbour": "Iconic waterfront & landmarks"
-        case "old-town": "Hidden alleys & beautiful buildings"
+        case "old-town": "Hidden alleys & colourful history"
         case "james-bay": "Victoria's historic neighbourhood"
         case "beacon-hill": "Landscape, views & stories"
         default: "Victoria walking tour"
