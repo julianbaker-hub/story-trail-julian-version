@@ -89,10 +89,10 @@ struct ToursView: View {
 
                     VStack(spacing: 0) {
                         HomeInfoRow(
-                            icon: "books.vertical.fill",
-                            title: "Expert research quality",
+                            icon: "lightbulb.fill",
+                            title: "PhD research quality",
                             detail:
-                                "Carefully researched stories that bring Victoria's people, places and history to life."
+                                "Carefully researched stories that bring to life Victoria's people and history."
                         )
                         Divider().overlay(TrailColor.line)
                         HomeInfoRow(
