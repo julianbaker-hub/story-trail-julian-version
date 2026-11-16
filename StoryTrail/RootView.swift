@@ -389,6 +389,8 @@ struct CompactTourCard: View {
 
     private var displayMetadata: String {
         switch tour.id {
+        case "inner-harbour":
+            "50 min · 9 stops"
         case "old-town":
             "65 min · 12 stops"
         case "james-bay":
