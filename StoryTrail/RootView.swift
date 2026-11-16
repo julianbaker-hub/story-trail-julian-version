@@ -60,6 +60,7 @@ struct ToursView: View {
                 LazyVStack(alignment: .leading, spacing: 18) {
                     BrandMark()
                         .padding(.top, 12)
+                        .padding(.bottom, -20)
 
                     TrailPageHeader(
                         eyebrow: "",
