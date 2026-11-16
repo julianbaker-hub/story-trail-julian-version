@@ -353,15 +353,13 @@ struct CompactTourCard: View {
                     .foregroundStyle(TrailColor.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                HStack(spacing: 8) {
-                    Text(displayMetadata)
-                        .font(.trailBody(12, weight: .semibold))
-                    Spacer(minLength: 8)
-                    Text(displayAccessLabel)
-                        .font(.trailBody(11, weight: .bold))
-                        .tracking(1)
-                }
-                .foregroundStyle(TrailColor.muted)
+                Text(displayMetadata)
+                    .font(.trailBody(12, weight: .semibold))
+                    .foregroundStyle(TrailColor.muted)
+                Text(displayAccessLabel)
+                    .font(.trailBody(11, weight: .bold))
+                    .tracking(1)
+                    .foregroundStyle(TrailColor.muted)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Image(systemName: "chevron.right")
@@ -369,7 +367,8 @@ struct CompactTourCard: View {
                 .foregroundStyle(TrailColor.muted)
                 .accessibilityHidden(true)
         }
-        .padding(14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 16)
         .background(TrailColor.paper, in: RoundedRectangle(cornerRadius: TrailShape.card, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: TrailShape.card, style: .continuous))
         .accessibilityElement(children: .combine)
