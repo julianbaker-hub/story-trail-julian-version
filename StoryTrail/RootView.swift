@@ -89,7 +89,7 @@ struct ToursView: View {
 
                     VStack(spacing: 0) {
                         HomeInfoRow(
-                            icon: "lightbulb.fill",
+                            icon: "magnifyingglass",
                             title: "PhD research quality",
                             detail:
                                 "Carefully researched stories that bring to life Victoria's people and history."
