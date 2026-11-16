@@ -86,27 +86,11 @@ struct ToursView: View {
                         }
                     }
 
-                    VStack(spacing: 0) {
-                        HomeInfoRow(
-                            icon: "arrow.down.circle.fill",
-                            title: "Made to work offline",
-                            detail: "Download your tour via wifi before heading out the door."
-                        )
-                        Divider().overlay(TrailColor.line)
-                        HomeInfoRow(
-                            icon: "headphones",
-                            title: "Headphones recommended",
-                            detail: "For the best listening experience, we strongly recommend you use headphones."
-                        )
-                        Divider().overlay(TrailColor.line)
-                        HomeInfoRow(
-                            icon: "battery.50",
-                            iconRotation: .degrees(-90),
-                            title: "GPS & Battery Usage",
-                            detail:
-                                "Continuous location tracking can drain your battery faster than normal. We recommend starting with a well-charged phone."
-                        )
-                    }
+                    HomeInfoRow(
+                        icon: "arrow.down.circle.fill",
+                        title: "Explore offline",
+                        detail: "Download your tour before you go. No mobile data needed while exploring."
+                    )
                     .overlay(alignment: .top) { Divider().overlay(TrailColor.line) }
                     .padding(.top, 8)
                 }
