@@ -174,7 +174,7 @@ private struct TourChooserHeader: View {
             HStack(spacing: 8) {
                 Image(systemName: "headphones")
                     .accessibilityHidden(true)
-                Text("Free demos available for each")
+                Text("Free demos available for every tour")
             }
             .font(.trailBody(15, weight: .semibold))
             .foregroundStyle(TrailColor.green)
