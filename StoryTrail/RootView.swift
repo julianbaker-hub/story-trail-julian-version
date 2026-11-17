@@ -310,7 +310,7 @@ private struct HomeInfoRow: View {
 
 struct BrandMark: View {
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(alignment: .center, spacing: 10) {
             Image("BrandIcon")
                 .resizable()
                 .scaledToFit()
