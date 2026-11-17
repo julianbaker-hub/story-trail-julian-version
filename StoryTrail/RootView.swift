@@ -90,7 +90,7 @@ struct ToursView: View {
                     VStack(spacing: 0) {
                         HomeInfoRow(
                             icon: "magnifyingglass",
-                            title: "PhD research quality",
+                            title: "High quality, genuine stories",
                             detail:
                                 "Carefully researched stories that bring to life Victoria's people and history."
                         )
