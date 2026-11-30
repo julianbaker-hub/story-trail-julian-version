@@ -388,6 +388,30 @@ final class NavigationAndProximityTests: XCTestCase {
                 "Mile Zero & Terry Fox Statue",
             ]
         )
+        XCTAssertEqual(
+            tour.stops.first { $0.id == "beacon-hill-1" }?.summary,
+            "Discover Beacon Hill Park’s origins, curious maritime relics and the rare Garry oak ecosystem."
+        )
+        XCTAssertEqual(
+            tour.stops.first { $0.id == "beacon-hill-3" }?.summary,
+            "Visit a restored 1888 bandstand, with its intricate woodwork and historical displays, while listening to "
+                + "Victorian bandstand music."
+        )
+        XCTAssertEqual(
+            tour.stops.first { $0.id == "beacon-hill-4" }?.summary,
+            "Discover the towering tree that helped build British Columbia’s economy, the adventures of botanist "
+                + "David Douglas and the origins of its name."
+        )
+        XCTAssertEqual(
+            tour.stops.first { $0.id == "beacon-hill-6" }?.summary,
+            "Explore Victoria’s enduring Scottish heritage and discover how the gold rush brought California’s giant "
+                + "sequoias to this Canadian city."
+        )
+        XCTAssertEqual(
+            tour.stops.first { $0.id == "beacon-hill-13" }?.summary,
+            "Discover how Indigenous cultivation shaped the flowering meadows that captivated James Douglas and helped "
+                + "determine the location of present-day Victoria."
+        )
 
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-1" }?.triggerRadiusMeters, 18)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-2" }?.triggerRadiusMeters, 16)
