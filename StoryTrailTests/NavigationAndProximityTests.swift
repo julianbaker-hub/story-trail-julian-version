@@ -280,8 +280,8 @@ final class NavigationAndProximityTests: XCTestCase {
                 "9.5 continued", "10", "11", "12",
             ])
         XCTAssertEqual(trigger7.stopID, "old-town-7")
-        XCTAssertEqual(trigger7.coordinate.latitude, 48.425679, accuracy: 0.000_001)
-        XCTAssertEqual(trigger7.coordinate.longitude, -123.367870, accuracy: 0.000_001)
+        XCTAssertEqual(trigger7.coordinate.latitude, 48.425781, accuracy: 0.000_001)
+        XCTAssertEqual(trigger7.coordinate.longitude, -123.368758, accuracy: 0.000_001)
         let navigationPrompt = try XCTUnwrap(triggers.first { $0.label == "7.5 navigation prompt" })
         XCTAssertNil(navigationPrompt.stopID)
         XCTAssertEqual(navigationPrompt.coordinate.latitude, 48.426772, accuracy: 0.000_001)
@@ -355,6 +355,48 @@ final class NavigationAndProximityTests: XCTestCase {
         )
         XCTAssertTrue(resolvedStops.allSatisfy { TourAudioSource.source(for: $0) != .unavailable })
         XCTAssertFalse(resolvedStops.compactMap(\.audioFile).contains("inner-harbor.mp3"))
+    }
+
+    func testBeaconHillRouteAndAudioTriggersMatchConfiguredTour() async throws {
+        let tours = try await BundledTourRepository().fetchTours()
+        let tour = try XCTUnwrap(tours.first { $0.id == "beacon-hill" })
+        let route = try XCTUnwrap(tour.route)
+        let triggers = try XCTUnwrap(tour.audioTriggers)
+
+        XCTAssertEqual(tour.stops.count, 14)
+        XCTAssertEqual(route.count, 53)
+        XCTAssertEqual(triggers.count, 17)
+        XCTAssertEqual(tour.playbackStops.count, 17)
+        XCTAssertEqual(tour.minutes, 85)
+        XCTAssertEqual(tour.distance, 2.5)
+
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-1" }?.triggerRadiusMeters, 18)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-2" }?.triggerRadiusMeters, 16)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-3" }?.triggerRadiusMeters, 16)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-3" }?.triggerRadiusMeters, 16)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-4" }?.triggerRadiusMeters, 16)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-8" }?.triggerRadiusMeters, 15)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-9" }?.triggerRadiusMeters, 14)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-12" }?.triggerRadiusMeters, 20)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-13" }?.triggerRadiusMeters, 16)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-14" }?.triggerRadiusMeters, 15)
+
+        XCTAssertEqual(tour.stops.first { $0.id == "beacon-hill-2" }?.coordinate.latitude, 48.415140)
+        XCTAssertEqual(tour.stops.first { $0.id == "beacon-hill-2" }?.coordinate.longitude, -123.364615)
+        XCTAssertEqual(tour.stops.first { $0.id == "beacon-hill-14" }?.coordinate.latitude, 48.409069)
+        XCTAssertEqual(tour.stops.first { $0.id == "beacon-hill-14" }?.coordinate.longitude, -123.369051)
+
+        for stop in tour.playbackStops {
+            let file = try XCTUnwrap(stop.audioFile, "Missing audio for \(stop.id)")
+            let filename = file as NSString
+            XCTAssertNotNil(
+                Bundle.main.url(
+                    forResource: filename.deletingPathExtension,
+                    withExtension: filename.pathExtension
+                ),
+                "Unbundled audio: \(file)"
+            )
+        }
     }
 
     func testOnlyConfiguredTourPreviewsResolveToBundledFiles() async throws {
@@ -528,8 +570,8 @@ final class NavigationAndProximityTests: XCTestCase {
         let stop9 = try XCTUnwrap(playbackStops.first { $0.id == "old-town-9" })
         let stop95 = try XCTUnwrap(playbackStops.first { $0.id == "old-town-trigger-9-5" })
 
-        XCTAssertEqual(stop7.coordinate.latitude, 48.425679, accuracy: 0.000_001)
-        XCTAssertEqual(stop7.coordinate.longitude, -123.367870, accuracy: 0.000_001)
+        XCTAssertEqual(stop7.coordinate.latitude, 48.425781, accuracy: 0.000_001)
+        XCTAssertEqual(stop7.coordinate.longitude, -123.368758, accuracy: 0.000_001)
         XCTAssertEqual(prompt75.coordinate.latitude, 48.426772, accuracy: 0.000_001)
         XCTAssertEqual(prompt75.coordinate.longitude, -123.369353, accuracy: 0.000_001)
         XCTAssertEqual(TourPlaybackSequence.nextExpectedStop(in: tour, after: stop7)?.id, prompt75.id)
