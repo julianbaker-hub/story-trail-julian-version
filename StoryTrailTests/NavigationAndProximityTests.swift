@@ -369,6 +369,25 @@ final class NavigationAndProximityTests: XCTestCase {
         XCTAssertEqual(tour.playbackStops.count, 17)
         XCTAssertEqual(tour.minutes, 85)
         XCTAssertEqual(tour.distance, 2.5)
+        XCTAssertEqual(
+            tour.stops.map(\.title),
+            [
+                "Introduction & Garry Oak Tree",
+                "Goodacre Lake",
+                "Old Victorian Bandstand",
+                "The Mighty Douglas-Fir",
+                "Sundial Garden",
+                "Burns Monument & Sequoia Tree",
+                "Beacon Hill Summit",
+                "Spindle Whorl Statue",
+                "Burial Cairns",
+                "Beacon Hill Story Pole",
+                "Dallas Road Waterfront & Marylin Bell",
+                "Finlayson Point",
+                "James Douglas & Camas Fields",
+                "Mile Zero & Terry Fox Statue",
+            ]
+        )
 
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-1" }?.triggerRadiusMeters, 18)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-2" }?.triggerRadiusMeters, 16)
