@@ -34,6 +34,7 @@
 		374717EA30BE092D00FAD619 /* beacon-hill-02-gooadacre-lake.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717CF30BE092D00FAD619 /* beacon-hill-02-gooadacre-lake.mp3 */; };
 		374717EB30BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D630BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 */; };
 		374717EC30BE092D00FAD619 /* beacon-hill-10-bhp-story-pole.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D730BE092D00FAD619 /* beacon-hill-10-bhp-story-pole.mp3 */; };
+		374717EE30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717ED30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 */; };
 		375575F530AB4A3A001C9B36 /* inner-harbour-07-5-museum-pass-by.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 375575F430AB4A3A001C9B36 /* inner-harbour-07-5-museum-pass-by.mp3 */; };
 		375575F730AB4A3B001C9B36 /* inner-harbour-09-emily-carr-statue.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 375575F630AB4A3B001C9B36 /* inner-harbour-09-emily-carr-statue.mp3 */; };
 		378EBB053090D70F0004FA2B /* old-town-preview.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 378EBB043090D70F0004FA2B /* old-town-preview.mp3 */; };
@@ -150,6 +151,7 @@
 		374717D930BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-12-finlayson-point.mp3"; sourceTree = "<group>"; };
 		374717DA30BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-13-james-douglas-camas-fields.mp3"; sourceTree = "<group>"; };
 		374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-14-mile-zero-terry-fox-music-ending.mp3"; sourceTree = "<group>"; };
+		374717ED30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-preview-sample.mp3"; sourceTree = "<group>"; };
 		375575F430AB4A3A001C9B36 /* inner-harbour-07-5-museum-pass-by.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "inner-harbour-07-5-museum-pass-by.mp3"; sourceTree = "<group>"; };
 		375575F630AB4A3B001C9B36 /* inner-harbour-09-emily-carr-statue.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "inner-harbour-09-emily-carr-statue.mp3"; sourceTree = "<group>"; };
 		378EBB043090D70F0004FA2B /* old-town-preview.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "old-town-preview.mp3"; sourceTree = "<group>"; };
@@ -221,6 +223,7 @@
 		3839144C0FB0DA1299FCD935 = {
 			isa = PBXGroup;
 			children = (
+				374717ED30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 */,
 				F826156BF1E92B1986FFBC48 /* StoryTrail */,
 				A60000000000000000000001 /* StoryTrailWidgets */,
 				28CD52CEF6C22AE532FA7A3F /* StoryTrailTests */,
@@ -444,6 +447,7 @@
 				374717DF30BE092D00FAD619 /* beacon-hill-08-spindle-whorl-statue.mp3 in Resources */,
 				374717E030BE092D00FAD619 /* beacon-hill-01-2-intro-left-turn.mp3 in Resources */,
 				374717E130BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 in Resources */,
+				374717EE30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 in Resources */,
 				374717E230BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 in Resources */,
 				374717E330BE092D00FAD619 /* beacon-hill-06-robbie-burns-sequoia-tree.mp3 in Resources */,
 				374717E430BE092D00FAD619 /* beacon-hill-07-beacon-hill-summit.mp3 in Resources */,
@@ -641,7 +645,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 924QL56G7G;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -695,10 +699,11 @@
 				CODE_SIGN_ENTITLEMENTS = StoryTrailWidgets/StoryTrailWidgets.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = 924QL56G7G;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = StoryTrailWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = StoryTrailWidgets;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.storytrail.app.widgets;
@@ -718,11 +723,12 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 924QL56G7G;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = StoryTrailWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = StoryTrailWidgets;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.storytrail.app.widgets;
@@ -812,7 +818,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 924QL56G7G;
 				GENERATE_INFOPLIST_FILE = NO;

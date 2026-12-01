@@ -453,9 +453,11 @@ final class NavigationAndProximityTests: XCTestCase {
             return (tour, stop, audioFile)
         }
 
-        XCTAssertEqual(Set(configuredPreviews.map { $0.0.id }), ["inner-harbour", "old-town"])
+        XCTAssertEqual(Set(configuredPreviews.map { $0.0.id }), ["inner-harbour", "old-town", "beacon-hill"])
         XCTAssertEqual(configuredPreviews.first { $0.0.id == "inner-harbour" }?.1.id, "inner-harbour-2")
         XCTAssertEqual(configuredPreviews.first { $0.0.id == "old-town" }?.1.id, "old-town-4")
+        XCTAssertEqual(configuredPreviews.first { $0.0.id == "beacon-hill" }?.1.id, "beacon-hill-6")
+        XCTAssertEqual(configuredPreviews.first { $0.0.id == "beacon-hill" }?.1.title, "Burns Monument & Sequoia Tree")
         for (_, _, audioFile) in configuredPreviews {
             let filename = audioFile as NSString
             XCTAssertNotNil(
@@ -467,17 +469,20 @@ final class NavigationAndProximityTests: XCTestCase {
             )
         }
         XCTAssertNil(tours.first { $0.id == "james-bay" }?.previewStop)
-        XCTAssertNil(tours.first { $0.id == "beacon-hill" }?.previewStop)
     }
 
     func testPreviewAvailabilityIsIndependentOfPurchasedTourAccess() async throws {
         let tours = try await BundledTourRepository().fetchTours()
         let oldTown = try XCTUnwrap(tours.first { $0.id == "old-town" })
+        let beaconHill = try XCTUnwrap(tours.first { $0.id == "beacon-hill" })
         let lockedPolicy = TourAccessPolicy()
 
         XCTAssertFalse(lockedPolicy.hasAccess(to: oldTown.id, purchasedProductIDs: []))
         XCTAssertNotNil(oldTown.previewStop)
         XCTAssertEqual(oldTown.previewAudioFile, "old-town-preview.mp3")
+        XCTAssertFalse(lockedPolicy.hasAccess(to: beaconHill.id, purchasedProductIDs: []))
+        XCTAssertEqual(beaconHill.previewStop?.id, "beacon-hill-6")
+        XCTAssertEqual(beaconHill.previewAudioFile, "beacon-hill-preview-sample.mp3")
     }
 
     @MainActor

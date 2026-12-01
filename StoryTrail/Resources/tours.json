@@ -165,6 +165,8 @@
       "distance": 2.5,
       "image_name": "BeaconHillHero",
       "palette": "beaconHill",
+      "preview_audio_file": "beacon-hill-preview-sample.mp3",
+      "preview_stop_id": "beacon-hill-6",
       "map_pin": { "latitude": 48.415536, "longitude": -123.364438 },
       "route": [
         { "latitude": 48.418421, "longitude": -123.365494 },
