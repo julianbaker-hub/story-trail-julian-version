@@ -389,6 +389,10 @@ final class NavigationAndProximityTests: XCTestCase {
             ]
         )
         XCTAssertEqual(
+            tour.stops.compactMap(\.imageName),
+            (1...14).map { String(format: "BeaconHillStop%02d", $0) }
+        )
+        XCTAssertEqual(
             tour.stops.first { $0.id == "beacon-hill-1" }?.summary,
             "Discover Beacon Hill Park’s origins, curious maritime relics and the rare Garry oak ecosystem."
         )
