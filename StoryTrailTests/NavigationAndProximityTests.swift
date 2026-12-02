@@ -367,7 +367,7 @@ final class NavigationAndProximityTests: XCTestCase {
         XCTAssertEqual(route.count, 53)
         XCTAssertEqual(triggers.count, 17)
         XCTAssertEqual(tour.playbackStops.count, 17)
-        XCTAssertEqual(tour.minutes, 85)
+        XCTAssertEqual(tour.minutes, 80)
         XCTAssertEqual(tour.distance, 2.5)
         XCTAssertEqual(
             tour.stops.map(\.title),
@@ -382,7 +382,7 @@ final class NavigationAndProximityTests: XCTestCase {
                 "Spindle Whorl Statue",
                 "Burial Cairns",
                 "Beacon Hill Story Pole",
-                "Dallas Road Waterfront & Marylin Bell",
+                "Dallas Road Waterfront & Marilyn Bell",
                 "Finlayson Point",
                 "James Douglas & Camas Fields",
                 "Mile Zero & Terry Fox Statue",

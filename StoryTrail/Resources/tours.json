@@ -161,7 +161,7 @@
       "title": "Beacon Hill Park",
       "subtitle": "More than a Victorian pleasure garden",
       "about": "Victoria's green oasis. Exotic and native species, indigenous history, and stunning views.",
-      "minutes": 85,
+      "minutes": 80,
       "distance": 2.5,
       "image_name": "BeaconHillHero",
       "palette": "beaconHill",
@@ -237,7 +237,7 @@
         { "id": "beacon-hill-trigger-8", "stop_id": "beacon-hill-8", "label": "8", "audio_file": "beacon-hill-08-spindle-whorl-statue.mp3", "latitude": 48.409985, "longitude": -123.364440, "trigger_radius_meters": 15 },
         { "id": "beacon-hill-trigger-9", "stop_id": "beacon-hill-9", "label": "9", "audio_file": "beacon-hill-09-burial-cairns.mp3", "latitude": 48.409806, "longitude": -123.364120, "trigger_radius_meters": 14 },
         { "id": "beacon-hill-trigger-10", "stop_id": "beacon-hill-10", "label": "10", "audio_file": "beacon-hill-10-bhp-story-pole.mp3", "latitude": 48.409301, "longitude": -123.361016, "trigger_radius_meters": 18 },
-        { "id": "beacon-hill-trigger-11", "stop_id": "beacon-hill-11", "label": "11", "audio_file": "beacon-hill-11-dallas-waterfront-marylin-bell.mp3", "latitude": 48.407580, "longitude": -123.360892, "trigger_radius_meters": 18 },
+        { "id": "beacon-hill-trigger-11", "stop_id": "beacon-hill-11", "label": "11", "audio_file": "beacon-hill-11-dallas-waterfront-marilyn-bell.mp3", "latitude": 48.407580, "longitude": -123.360892, "trigger_radius_meters": 18 },
         { "id": "beacon-hill-trigger-12", "stop_id": "beacon-hill-12", "label": "12", "audio_file": "beacon-hill-12-finlayson-point.mp3", "latitude": 48.406784, "longitude": -123.364623, "trigger_radius_meters": 20 },
         { "id": "beacon-hill-trigger-13", "stop_id": "beacon-hill-13", "label": "13", "audio_file": "beacon-hill-13-james-douglas-camas-fields.mp3", "latitude": 48.407617, "longitude": -123.364401, "trigger_radius_meters": 16 },
         { "id": "beacon-hill-trigger-14", "stop_id": "beacon-hill-14", "label": "14", "audio_file": "beacon-hill-14-mile-zero-terry-fox-music-ending.mp3", "latitude": 48.408798, "longitude": -123.368877, "trigger_radius_meters": 15 }
@@ -253,7 +253,7 @@
         { "id": "beacon-hill-8", "number": 8, "audio_file": "beacon-hill-08-spindle-whorl-statue.mp3", "image_name": "BeaconHillStop08", "title": "Spindle Whorl Statue", "summary": "Hear the stories behind a monumental bronze spindle whorl, from woolly dogs and trading networks to enduring traditions.", "transcript": "", "latitude": 48.409985, "longitude": -123.364440 },
         { "id": "beacon-hill-9", "number": 9, "audio_file": "beacon-hill-09-burial-cairns.mp3", "image_name": "BeaconHillStop09", "title": "Burial Cairns", "summary": "Explore the history of ancestral Lekwungen burial sites and the complicated legacy of their discovery, destruction, reconstruction and preservation.", "transcript": "", "latitude": 48.409806, "longitude": -123.364120 },
         { "id": "beacon-hill-10", "number": 10, "audio_file": "beacon-hill-10-bhp-story-pole.mp3", "image_name": "BeaconHillStop10", "title": "Beacon Hill Story Pole", "summary": "Uncover the ancestral story, extraordinary craftsmanship and remarkable engineering behind this towering cedar monument.", "transcript": "", "latitude": 48.409136, "longitude": -123.360502 },
-        { "id": "beacon-hill-11", "number": 11, "audio_file": "beacon-hill-11-dallas-waterfront-marylin-bell.mp3", "image_name": "BeaconHillStop11", "title": "Dallas Road Waterfront & Marylin Bell", "summary": "Enjoy a walk along Victoria’s vibrant waterfront and hear the extraordinary story of a teenage swimmer who conquered the Strait of Juan de Fuca.", "transcript": "", "latitude": 48.407580, "longitude": -123.360892 },
+        { "id": "beacon-hill-11", "number": 11, "audio_file": "beacon-hill-11-dallas-waterfront-marilyn-bell.mp3", "image_name": "BeaconHillStop11", "title": "Dallas Road Waterfront & Marilyn Bell", "summary": "Enjoy a walk along Victoria’s vibrant waterfront and hear the extraordinary story of a teenage swimmer who conquered the Strait of Juan de Fuca.", "transcript": "", "latitude": 48.407580, "longitude": -123.360892 },
         { "id": "beacon-hill-12", "number": 12, "audio_file": "beacon-hill-12-finlayson-point.mp3", "image_name": "BeaconHillStop12", "title": "Finlayson Point", "summary": "Take in sweeping coastal views, the rhythm of the waves and the curious origins of the Juan de Fuca Strait's name.", "transcript": "", "latitude": 48.406784, "longitude": -123.364623 },
         { "id": "beacon-hill-13", "number": 13, "audio_file": "beacon-hill-13-james-douglas-camas-fields.mp3", "image_name": "BeaconHillStop13", "title": "James Douglas & Camas Fields", "summary": "Discover how Indigenous cultivation shaped the flowering meadows that captivated James Douglas and helped determine the location of present-day Victoria.", "transcript": "", "latitude": 48.407617, "longitude": -123.364401 },
         { "id": "beacon-hill-14", "number": 14, "audio_file": "beacon-hill-14-mile-zero-terry-fox-music-ending.mp3", "image_name": "BeaconHillStop14", "title": "Mile Zero & Terry Fox Statue", "summary": "Discover the inspiring story of a Canadian national hero, his extraordinary Marathon of Hope and his enduring legacy.", "transcript": "", "latitude": 48.409069, "longitude": -123.369051 }

@@ -29,7 +29,7 @@
 		374717E530BE092D00FAD619 /* beacon-hill-04-douglas-fir-tree.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D130BE092D00FAD619 /* beacon-hill-04-douglas-fir-tree.mp3 */; };
 		374717E630BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D930BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 */; };
 		374717E730BE092D00FAD619 /* beacon-hill-01-3-garry-oak.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717CE30BE092D00FAD619 /* beacon-hill-01-3-garry-oak.mp3 */; };
-		374717E830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marylin-bell.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marylin-bell.mp3 */; };
+		374717E830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marilyn-bell.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marilyn-bell.mp3 */; };
 		374717E930BE092D00FAD619 /* beacon-hill-05-sundial-garden.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D230BE092D00FAD619 /* beacon-hill-05-sundial-garden.mp3 */; };
 		374717EA30BE092D00FAD619 /* beacon-hill-02-gooadacre-lake.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717CF30BE092D00FAD619 /* beacon-hill-02-gooadacre-lake.mp3 */; };
 		374717EB30BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D630BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 */; };
@@ -147,7 +147,7 @@
 		374717D530BE092D00FAD619 /* beacon-hill-08-spindle-whorl-statue.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-08-spindle-whorl-statue.mp3"; sourceTree = "<group>"; };
 		374717D630BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-09-burial-cairns.mp3"; sourceTree = "<group>"; };
 		374717D730BE092D00FAD619 /* beacon-hill-10-bhp-story-pole.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-10-bhp-story-pole.mp3"; sourceTree = "<group>"; };
-		374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marylin-bell.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-11-dallas-waterfront-marylin-bell.mp3"; sourceTree = "<group>"; };
+		374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marilyn-bell.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-11-dallas-waterfront-marilyn-bell.mp3"; sourceTree = "<group>"; };
 		374717D930BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-12-finlayson-point.mp3"; sourceTree = "<group>"; };
 		374717DA30BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-13-james-douglas-camas-fields.mp3"; sourceTree = "<group>"; };
 		374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-14-mile-zero-terry-fox-music-ending.mp3"; sourceTree = "<group>"; };
@@ -310,7 +310,7 @@
 				374717D530BE092D00FAD619 /* beacon-hill-08-spindle-whorl-statue.mp3 */,
 				374717D630BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 */,
 				374717D730BE092D00FAD619 /* beacon-hill-10-bhp-story-pole.mp3 */,
-				374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marylin-bell.mp3 */,
+				374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marilyn-bell.mp3 */,
 				374717D930BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 */,
 				374717DA30BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 */,
 				374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 */,
@@ -454,7 +454,7 @@
 				374717E530BE092D00FAD619 /* beacon-hill-04-douglas-fir-tree.mp3 in Resources */,
 				374717E630BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 in Resources */,
 				374717E730BE092D00FAD619 /* beacon-hill-01-3-garry-oak.mp3 in Resources */,
-				374717E830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marylin-bell.mp3 in Resources */,
+				374717E830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marilyn-bell.mp3 in Resources */,
 				374717E930BE092D00FAD619 /* beacon-hill-05-sundial-garden.mp3 in Resources */,
 				374717EA30BE092D00FAD619 /* beacon-hill-02-gooadacre-lake.mp3 in Resources */,
 				374717EB30BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 in Resources */,

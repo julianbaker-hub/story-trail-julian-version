@@ -26,7 +26,7 @@ enum PurchaseConfiguration {
         "inner-harbour": "$9.99",
         "old-town": "$12.99",
         "james-bay": "$12.99",
-        "beacon-hill": "$9.99",
+        "beacon-hill": "$12.99",
     ]
 
     static var productIDs: Set<String> {

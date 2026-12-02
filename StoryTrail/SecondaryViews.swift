@@ -211,7 +211,7 @@ struct AllToursMapView: View {
         case "james-bay":
             "90 min · 10 stops"
         case "beacon-hill":
-            "75 min · 10 stops"
+            "\(tour.minutes) min · \(tour.stops.count) stops"
         default:
             "\(tour.minutes) min · \(tour.stops.count) stops"
         }

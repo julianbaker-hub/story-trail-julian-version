@@ -101,11 +101,11 @@ struct TourDetailView: View {
                         .overlay(alignment: .top) { Divider().overlay(TrailColor.line) }
                         .overlay(alignment: .bottom) { Divider().overlay(TrailColor.line) }
 
-                        if let imageName = tourStartImageName {
+                        if showsTourStartCard {
                             NavigationLink {
                                 TourMapView(tour: tour, startsPlayer: false)
                             } label: {
-                                TourStartLocationCard(imageName: imageName)
+                                TourStartLocationCard(imageName: tourStartImageName)
                             }
                             .buttonStyle(TrailPressStyle())
                         }
@@ -344,6 +344,10 @@ struct TourDetailView: View {
         }
     }
 
+    private var showsTourStartCard: Bool {
+        ["inner-harbour", "old-town", "beacon-hill"].contains(tour.id)
+    }
+
     private var highlights: [TourHighlight] {
         switch tour.id {
         case "inner-harbour":
@@ -360,10 +364,9 @@ struct TourDetailView: View {
             ]
         case "beacon-hill":
             return [
-                TourHighlight(icon: "mappin", title: "10 Must-See Stops"),
-                TourHighlight(
-                    icon: "point.topleft.down.to.point.bottomright.curvepath", title: "Time-Saving Route"),
-                TourHighlight(icon: "binoculars.fill", title: "Beautiful Viewpoints"),
+                TourHighlight(icon: "mappin", title: "14 Must-See Stops"),
+                TourHighlight(icon: "music.note", title: "Curated Music"),
+                TourHighlight(icon: "binoculars.fill", title: "Best Views in Victoria"),
             ]
         case "james-bay":
             return [
@@ -910,13 +913,23 @@ private struct TourSafetyNoticeView: View {
 }
 
 private struct TourStartLocationCard: View {
-    let imageName: String
+    let imageName: String?
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            Image(imageName)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
+            if let imageName {
+                Image(imageName)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+            } else {
+                ZStack {
+                    TrailColor.paper
+                    Image(systemName: "map.fill")
+                        .font(.system(size: 48, weight: .semibold))
+                        .foregroundStyle(TrailColor.green)
+                }
+                .aspectRatio(16 / 9, contentMode: .fit)
+            }
 
             Text("Tour Start Location")
                 .font(.trailBody(17, weight: .bold))

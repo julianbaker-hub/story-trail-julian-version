@@ -382,7 +382,7 @@ struct CompactTourCard: View {
         case "inner-harbour": "Iconic waterfront & landmarks"
         case "old-town": "Hidden alleys & colourful history"
         case "james-bay": "Victoria's historic neighbourhood"
-        case "beacon-hill": "Landscape, views & stories"
+        case "beacon-hill": "Natural highlights & beautiful views"
         default: "Victoria walking tour"
         }
     }
@@ -396,7 +396,7 @@ struct CompactTourCard: View {
         case "james-bay":
             "90 min · 2.1 km"
         case "beacon-hill":
-            "\(tour.minutes) min · 1.5 km"
+            "\(tour.minutes) min · \(tour.stops.count) stops"
         default:
             "\(tour.minutes) min · \(String(format: "%.1f", tour.distance)) km"
         }

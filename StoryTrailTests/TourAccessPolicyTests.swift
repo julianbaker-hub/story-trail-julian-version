@@ -83,7 +83,7 @@ final class TourAccessPolicyTests: XCTestCase {
             "com.storytrailguide.app.innerharbour": "9.99",
             "com.storytrailguide.app.oldtown": "12.99",
             "com.storytrailguide.app.tour.jamesbay": "12.99",
-            "com.storytrailguide.app.tour.beaconhill": "9.99",
+            "com.storytrailguide.app.tour.beaconhill": "12.99",
         ]
 
         XCTAssertEqual(Set(products.compactMap { $0["productID"] as? String }), Set(expectedPrices.keys))
