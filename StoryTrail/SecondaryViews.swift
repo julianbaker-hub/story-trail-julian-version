@@ -740,7 +740,7 @@ private struct PrivacyPolicyView: View {
                 "StoryTrail is responsible for personal information under its control.",
                 "The person responsible for privacy matters is:",
                 "Julian Baker\nOwner and Operator, StoryTrail\nRegistered British Columbia Business No. FM1118263\nVictoria, British Columbia, Canada",
-                "Email: help@storytrail.com\nWebsite: www.storytrailguide.com",
+                "Email: hello@storytrailguide.com\nWebsite: www.storytrailguide.com",
                 "You may contact us with questions, requests for access or correction, withdrawal of consent, or complaints concerning our privacy practices.",
                 "We will review privacy complaints and respond in accordance with applicable law.",
                 "If you are dissatisfied with our response, you may contact the Office of the Information and Privacy Commissioner for British Columbia:\n\nhttps://www.oipc.bc.ca/",
@@ -1409,12 +1409,12 @@ private struct ContactSupportView: View {
                     .accessibilityHint("Opens the Phone app")
                 }
 
-                if let emailURL = URL(string: "mailto:help@storytrail.com") {
+                if let emailURL = URL(string: "mailto:hello@storytrailguide.com") {
                     Link(destination: emailURL) {
                         SupportActionCard(
                             icon: "envelope.fill",
                             title: "Email",
-                            detail: "help@storytrail.com",
+                            detail: "hello@storytrailguide.com",
                         )
                     }
                     .buttonStyle(.plain)
