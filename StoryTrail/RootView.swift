@@ -65,7 +65,7 @@ struct ToursView: View {
                     TrailPageHeader(
                         eyebrow: "",
                         title: "Tour Victoria",
-                        subtitle: "Explore at your own pace with stories that play automatically as you walk."
+                        subtitle: "Great guided tours that play automatically as you walk."
                     )
 
                     Button {
@@ -163,17 +163,14 @@ private struct HowItWorksButton: View {
 
 private struct TourChooserHeader: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            TrailEyebrow(text: "Choose a Victoria tour", color: TrailColor.muted)
-            HStack(spacing: 8) {
-                Image(systemName: "headphones")
-                    .accessibilityHidden(true)
-                Text("Listen to a free preview of any tour")
-            }
-            .font(.trailBody(15, weight: .semibold))
-            .foregroundStyle(TrailColor.green)
-            .accessibilityElement(children: .combine)
+        HStack(spacing: 8) {
+            Image(systemName: "headphones")
+                .accessibilityHidden(true)
+            Text("Enjoy a free preview of any tour")
         }
+        .font(.trailBody(15, weight: .semibold))
+        .foregroundStyle(TrailColor.green)
+        .accessibilityElement(children: .combine)
     }
 }
 
