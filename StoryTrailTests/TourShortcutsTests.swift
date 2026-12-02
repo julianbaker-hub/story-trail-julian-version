@@ -25,11 +25,11 @@ final class TourShortcutsTests: XCTestCase {
         let suggestions = try await query.suggestedEntities()
         let harbour = try XCTUnwrap(suggestions.first(where: { $0.id == "inner-harbour" }))
 
-        XCTAssertEqual(Set(suggestions.map(\.id)), ["inner-harbour", "old-town"])
+        XCTAssertEqual(Set(suggestions.map(\.id)), ["inner-harbour", "old-town", "beacon-hill"])
         let resolved = try await query.entities(for: [harbour.id])
         let matching = try await query.entities(matching: "INNER HARBOUR")
         let missing = try await query.entities(for: ["missing-tour"])
-        let unfinished = try await query.entities(for: ["james-bay", "beacon-hill"])
+        let unfinished = try await query.entities(for: ["james-bay"])
         XCTAssertEqual(resolved.map(\.id), [harbour.id])
         XCTAssertEqual(matching.map(\.id), [harbour.id])
         XCTAssertTrue(missing.isEmpty)
@@ -40,7 +40,7 @@ final class TourShortcutsTests: XCTestCase {
         let catalogue = try await BundledTourRepository().fetchTours()
         let launchTours = TourAvailability.launchTours(from: catalogue)
 
-        XCTAssertEqual(Set(launchTours.map(\.id)), ["inner-harbour", "old-town"])
+        XCTAssertEqual(Set(launchTours.map(\.id)), ["inner-harbour", "old-town", "beacon-hill"])
         XCTAssertNotNil(catalogue.first { $0.id == "james-bay" })
         XCTAssertNotNil(catalogue.first { $0.id == "beacon-hill" })
     }

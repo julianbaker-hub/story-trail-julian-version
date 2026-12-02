@@ -4,7 +4,7 @@ import XCTest
 
 final class TourAccessPolicyTests: XCTestCase {
     private let policy = TourAccessPolicy(
-        availableTourIDs: ["inner-harbour", "old-town"],
+        availableTourIDs: ["inner-harbour", "old-town", "beacon-hill"],
         allToursProductID: "all",
         tourProductIDs: [
             "inner-harbour": "inner",
@@ -15,7 +15,7 @@ final class TourAccessPolicyTests: XCTestCase {
     )
 
     func testEveryLaunchTourIsLockedWithoutOwnership() {
-        for tourID in ["inner-harbour", "old-town", "james-bay", "beacon-hill"] {
+        for tourID in ["inner-harbour", "old-town", "beacon-hill"] {
             XCTAssertFalse(policy.hasAccess(to: tourID, purchasedProductIDs: []))
         }
     }
@@ -38,12 +38,17 @@ final class TourAccessPolicyTests: XCTestCase {
         XCTAssertTrue(policy.hasAccess(to: "inner-harbour", purchasedProductIDs: ["all"]))
         XCTAssertTrue(policy.hasAccess(to: "old-town", purchasedProductIDs: ["all"]))
         XCTAssertFalse(policy.hasAccess(to: "james-bay", purchasedProductIDs: ["all"]))
-        XCTAssertFalse(policy.hasAccess(to: "beacon-hill", purchasedProductIDs: ["all"]))
+        XCTAssertTrue(policy.hasAccess(to: "beacon-hill", purchasedProductIDs: ["all"]))
     }
 
-    func testUnfinishedTourPurchasesDoNotExposeToursBeforeLaunch() {
+    func testBeaconHillPurchaseUnlocksBeaconHill() {
+        XCTAssertTrue(policy.hasAccess(to: "beacon-hill", purchasedProductIDs: ["beacon"]))
+        XCTAssertFalse(policy.hasAccess(to: "inner-harbour", purchasedProductIDs: ["beacon"]))
+        XCTAssertFalse(policy.hasAccess(to: "old-town", purchasedProductIDs: ["beacon"]))
+    }
+
+    func testUnfinishedTourPurchaseDoesNotExposeTourBeforeLaunch() {
         XCTAssertFalse(policy.hasAccess(to: "james-bay", purchasedProductIDs: ["james"]))
-        XCTAssertFalse(policy.hasAccess(to: "beacon-hill", purchasedProductIDs: ["beacon"]))
     }
 
     func testUnknownTourIsLocked() {
@@ -65,6 +70,7 @@ final class TourAccessPolicyTests: XCTestCase {
             [
                 "com.storytrailguide.app.innerharbour",
                 "com.storytrailguide.app.oldtown",
+                "com.storytrailguide.app.tour.beaconhill",
             ]
         )
     }

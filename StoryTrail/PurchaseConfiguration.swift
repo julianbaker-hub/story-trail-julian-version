@@ -1,7 +1,7 @@
 import Foundation
 
 enum TourAvailability {
-    static let launchTourIDs: Set<String> = ["inner-harbour", "old-town"]
+    static let launchTourIDs: Set<String> = ["inner-harbour", "old-town", "beacon-hill"]
 
     static func isLaunchTour(_ tourID: String) -> Bool {
         launchTourIDs.contains(tourID)
