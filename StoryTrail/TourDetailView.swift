@@ -339,6 +339,8 @@ struct TourDetailView: View {
             return "InnerHarbourTourStart"
         case "old-town":
             return "OldTownTourStart"
+        case "beacon-hill":
+            return "BeaconHillTourStart"
         default:
             return nil
         }
