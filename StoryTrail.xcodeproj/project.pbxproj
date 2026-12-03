@@ -23,7 +23,7 @@
 		374717DF30BE092D00FAD619 /* beacon-hill-08-spindle-whorl-statue.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D530BE092D00FAD619 /* beacon-hill-08-spindle-whorl-statue.mp3 */; };
 		374717E030BE092D00FAD619 /* beacon-hill-01-2-intro-left-turn.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717CD30BE092D00FAD619 /* beacon-hill-01-2-intro-left-turn.mp3 */; };
 		374717E130BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717DA30BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 */; };
-		374717E230BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 */; };
+		374717E230BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox.mp3 */; };
 		374717E330BE092D00FAD619 /* beacon-hill-06-robbie-burns-sequoia-tree.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D330BE092D00FAD619 /* beacon-hill-06-robbie-burns-sequoia-tree.mp3 */; };
 		374717E430BE092D00FAD619 /* beacon-hill-07-beacon-hill-summit.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D430BE092D00FAD619 /* beacon-hill-07-beacon-hill-summit.mp3 */; };
 		374717E530BE092D00FAD619 /* beacon-hill-04-douglas-fir-tree.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D130BE092D00FAD619 /* beacon-hill-04-douglas-fir-tree.mp3 */; };
@@ -34,7 +34,7 @@
 		374717EA30BE092D00FAD619 /* beacon-hill-02-gooadacre-lake.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717CF30BE092D00FAD619 /* beacon-hill-02-gooadacre-lake.mp3 */; };
 		374717EB30BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D630BE092D00FAD619 /* beacon-hill-09-burial-cairns.mp3 */; };
 		374717EC30BE092D00FAD619 /* beacon-hill-10-bhp-story-pole.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717D730BE092D00FAD619 /* beacon-hill-10-bhp-story-pole.mp3 */; };
-		374717EE30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717ED30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 */; };
+		374717F030C1B0EF00FAD619 /* beacon-hill-preview-sample.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 374717EF30C1B0EF00FAD619 /* beacon-hill-preview-sample.mp3 */; };
 		375575F530AB4A3A001C9B36 /* inner-harbour-07-5-museum-pass-by.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 375575F430AB4A3A001C9B36 /* inner-harbour-07-5-museum-pass-by.mp3 */; };
 		375575F730AB4A3B001C9B36 /* inner-harbour-09-emily-carr-statue.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 375575F630AB4A3B001C9B36 /* inner-harbour-09-emily-carr-statue.mp3 */; };
 		378EBB053090D70F0004FA2B /* old-town-preview.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 378EBB043090D70F0004FA2B /* old-town-preview.mp3 */; };
@@ -150,8 +150,8 @@
 		374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marilyn-bell.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-11-dallas-waterfront-marilyn-bell.mp3"; sourceTree = "<group>"; };
 		374717D930BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-12-finlayson-point.mp3"; sourceTree = "<group>"; };
 		374717DA30BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-13-james-douglas-camas-fields.mp3"; sourceTree = "<group>"; };
-		374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-14-mile-zero-terry-fox-music-ending.mp3"; sourceTree = "<group>"; };
-		374717ED30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-preview-sample.mp3"; sourceTree = "<group>"; };
+		374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-14-mile-zero-terry-fox.mp3"; sourceTree = "<group>"; };
+		374717EF30C1B0EF00FAD619 /* beacon-hill-preview-sample.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "beacon-hill-preview-sample.mp3"; sourceTree = "<group>"; };
 		375575F430AB4A3A001C9B36 /* inner-harbour-07-5-museum-pass-by.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "inner-harbour-07-5-museum-pass-by.mp3"; sourceTree = "<group>"; };
 		375575F630AB4A3B001C9B36 /* inner-harbour-09-emily-carr-statue.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "inner-harbour-09-emily-carr-statue.mp3"; sourceTree = "<group>"; };
 		378EBB043090D70F0004FA2B /* old-town-preview.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "old-town-preview.mp3"; sourceTree = "<group>"; };
@@ -223,7 +223,6 @@
 		3839144C0FB0DA1299FCD935 = {
 			isa = PBXGroup;
 			children = (
-				374717ED30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 */,
 				F826156BF1E92B1986FFBC48 /* StoryTrail */,
 				A60000000000000000000001 /* StoryTrailWidgets */,
 				28CD52CEF6C22AE532FA7A3F /* StoryTrailTests */,
@@ -297,6 +296,7 @@
 		F826156BF1E92B1986FFBC48 /* StoryTrail */ = {
 			isa = PBXGroup;
 			children = (
+				374717EF30C1B0EF00FAD619 /* beacon-hill-preview-sample.mp3 */,
 				374717CB30BE092D00FAD619 /* beacon-hill-00-hill-climb-song.mp3 */,
 				374717CC30BE092D00FAD619 /* beacon-hill-01-1-introduction.mp3 */,
 				374717CD30BE092D00FAD619 /* beacon-hill-01-2-intro-left-turn.mp3 */,
@@ -313,7 +313,7 @@
 				374717D830BE092D00FAD619 /* beacon-hill-11-dallas-waterfront-marilyn-bell.mp3 */,
 				374717D930BE092D00FAD619 /* beacon-hill-12-finlayson-point.mp3 */,
 				374717DA30BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 */,
-				374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 */,
+				374717DB30BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox.mp3 */,
 				B15B862B54E1ACD23B487B91 /* Assets.xcassets */,
 				F3D9459DA13195A08D8C9523 /* AudioPlayerModel.swift */,
 				4B2C96003D63C4B0200EA100 /* DesignSystem.swift */,
@@ -406,7 +406,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2700;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					9EB6CEA398F76867BD0E5CC3 = {
 						DevelopmentTeam = 9JY5CE8B5H;
@@ -447,8 +447,8 @@
 				374717DF30BE092D00FAD619 /* beacon-hill-08-spindle-whorl-statue.mp3 in Resources */,
 				374717E030BE092D00FAD619 /* beacon-hill-01-2-intro-left-turn.mp3 in Resources */,
 				374717E130BE092D00FAD619 /* beacon-hill-13-james-douglas-camas-fields.mp3 in Resources */,
-				374717EE30BF5C7600FAD619 /* beacon-hill-preview-sample.mp3 in Resources */,
-				374717E230BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox-music-ending.mp3 in Resources */,
+				374717F030C1B0EF00FAD619 /* beacon-hill-preview-sample.mp3 in Resources */,
+				374717E230BE092D00FAD619 /* beacon-hill-14-mile-zero-terry-fox.mp3 in Resources */,
 				374717E330BE092D00FAD619 /* beacon-hill-06-robbie-burns-sequoia-tree.mp3 in Resources */,
 				374717E430BE092D00FAD619 /* beacon-hill-07-beacon-hill-summit.mp3 in Resources */,
 				374717E530BE092D00FAD619 /* beacon-hill-04-douglas-fir-tree.mp3 in Resources */,
@@ -560,6 +560,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -745,6 +746,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
