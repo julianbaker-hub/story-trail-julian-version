@@ -300,7 +300,7 @@ struct SupportView: View {
                     SupportCard(
                         icon: "wifi.slash", title: "Works offline",
                         detail:
-                            "The app, downloaded tours, and GPS work without cellular data or wifi. Apple Maps may need a connection for uncached map detail.",
+                            "The app, purchased tours, and GPS work without cellular data or wifi. Apple Maps may need a connection for uncached map detail.",
                     )
                     SupportCard(
                         icon: "battery.50",
@@ -1298,7 +1298,7 @@ private struct HelpCenterView: View {
         HelpArticle(
             title: "How to use StoryTrail",
             detail:
-                "Choose a tour, complete the purchase and download it. Find your desired tour's start location. Once you arrive at the start location and tap Start Tour, the app will start the tour's first stop automatically. Enjoy! The audio will guide you to the next stop. Each stop will play automatically when you arrive at the correct location.",
+                "Choose a tour and complete the purchase. Find your chosen tour's start location. Once you arrive at the start location and tap Start Tour, the audio will begin. Enjoy! The audio narration will guide you to the next stop. Each stop will play automatically when you arrive at the correct location.",
         ),
         HelpArticle(
             title: "How to Redeem Purchased Tours",
@@ -1323,7 +1323,7 @@ private struct HelpCenterView: View {
         HelpArticle(
             title: "My Download isn't Working",
             detail:
-                "Check that you have downloaded the tour. If content is missing, restore purchases and reopen the app. Map detail can require a connection. Contact support if the tour audio still does not download or play.",
+                "If content is missing, restore purchases and reopen the app. Map detail can require a connection. Contact support if the tour audio still does not play.",
         ),
     ]
 

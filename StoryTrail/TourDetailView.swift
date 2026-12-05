@@ -1099,7 +1099,7 @@ struct FAQView: View {
                 FAQRow(
                     question: "Do I need cellular data?",
                     answer:
-                        "No. We strongly recommend that you download a tour via prior to use. Wifi is usually best for downloading. These audio tours are designed to work offline.",
+                        "No. These tours are designed to work offline. Once you have downloaded the app, you don't need to use cellular data when taking a tour.",
                 )
                 FAQRow(
                     question: "Does this tour play automatically?",

@@ -98,7 +98,7 @@ struct ToursView: View {
                         HomeInfoRow(
                             icon: "arrow.down.circle.fill",
                             title: "Explore offline",
-                            detail: "Download your tour before you go. No mobile data needed while exploring."
+                            detail: "No mobile data needed while taking a tour."
                         )
                     }
                     .overlay(alignment: .top) { Divider().overlay(TrailColor.line) }
@@ -223,21 +223,20 @@ private struct HowToStartTourSheet: View {
                 VStack(alignment: .leading, spacing: 22) {
                     HowToStartTourStep(
                         title: "Step 1: Choose a tour",
-                        detail:
-                            "Browse our walking tours, listen to a free demo, and purchase the one you'd like to take."
+                        detail: "Browse our walking tours and listen to a free preview."
                     )
                     HowToStartTourStep(
-                        title: "Step 2: Download for offline use",
-                        detail: "It's best download your tour using Wi-Fi before heading out."
+                        title: "Step 2: Purchase a tour",
+                        detail: "Decide on a tour and confirm purchase."
                     )
                     HowToStartTourStep(
                         title: "Step 3: Find your starting point",
                         detail: "Check the tour map and make your way to Stop 1."
                     )
                     HowToStartTourStep(
-                        title: "Step 4: Press play and explore",
+                        title: "Step 4: Press play and follow along",
                         detail:
-                            "Start your tour at Stop 1. Stories play automatically as you reach each stop and guide you to the next stop."
+                            "Audio plays automatically as you reach each stop and narration guides you to the next stop."
                     )
                 }
             }
