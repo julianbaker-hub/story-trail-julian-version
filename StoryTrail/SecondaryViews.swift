@@ -1321,7 +1321,7 @@ private struct HelpCenterView: View {
                 "Pause and exit the current tour using the back navigation control. Then open the Tours tab and choose another tour. Your saved tours remain available.",
         ),
         HelpArticle(
-            title: "My Download isn't Working",
+            title: "My Purchased Tour isn't Working",
             detail:
                 "If content is missing, restore purchases and reopen the app. Map detail can require a connection. Contact support if the tour audio still does not play.",
         ),
