@@ -248,6 +248,7 @@ struct TourMapView: View {
         .fullScreenCover(item: $directionTarget) { target in
             DirectionView(tour: tour, target: target, location: location)
         }
+        .activateTourSessionOnPlayback(tour: tour)
     }
 
     private var activeStop: TourStop {
@@ -357,6 +358,33 @@ struct TourMapView: View {
                 latitudeDelta: max(0.008, (maxLat - minLat) * 1.6),
                 longitudeDelta: max(0.008, (maxLon - minLon) * 1.6)),
         )
+    }
+}
+
+private struct TourPlaybackSessionModifier: ViewModifier {
+    let tour: Tour
+
+    @EnvironmentObject private var player: AudioPlayerModel
+    @EnvironmentObject private var library: TourLibrary
+    @EnvironmentObject private var activeTourSession: ActiveTourSession
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: player.isPlaying) { _, isPlaying in
+                guard isPlaying,
+                    player.playbackMode == .tour,
+                    player.currentTour?.id == tour.id,
+                    let stop = player.currentStop,
+                    !activeTourSession.isActive(for: tour)
+                else { return }
+                activeTourSession.start(tour: tour, at: stop, player: player, library: library)
+            }
+    }
+}
+
+extension View {
+    fileprivate func activateTourSessionOnPlayback(tour: Tour) -> some View {
+        modifier(TourPlaybackSessionModifier(tour: tour))
     }
 }
 
