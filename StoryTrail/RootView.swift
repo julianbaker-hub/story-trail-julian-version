@@ -6,6 +6,8 @@ struct RootView: View {
     @State private var tourPath: [Tour] = []
     @State private var pendingTourID: String?
     @EnvironmentObject private var library: TourLibrary
+    @EnvironmentObject private var player: AudioPlayerModel
+    @EnvironmentObject private var activeTourSession: ActiveTourSession
 
     var body: some View {
         TabView(selection: $selection) {
@@ -30,9 +32,20 @@ struct RootView: View {
             pendingTourID = tourID
             openPendingTour()
         }
-        .onChange(of: library.tours) { _, _ in openPendingTour() }
+        .onChange(of: library.tours) { _, tours in
+            openPendingTour()
+            activeTourSession.restoreIfNeeded(tours: tours, player: player, library: library)
+        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { library.refreshSavedTours() }
+            activeTourSession.setAppActive(phase == .active)
+            if phase == .active {
+                library.refreshSavedTours()
+                activeTourSession.restoreIfNeeded(tours: library.tours, player: player, library: library)
+            }
+        }
+        .onAppear {
+            activeTourSession.setAppActive(scenePhase == .active)
+            activeTourSession.restoreIfNeeded(tours: library.tours, player: player, library: library)
         }
         .onReceive(NotificationCenter.default.publisher(for: SavedToursStore.didChangeNotification)) { _ in
             library.refreshSavedTours()

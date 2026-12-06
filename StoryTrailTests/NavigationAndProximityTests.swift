@@ -422,8 +422,9 @@ final class NavigationAndProximityTests: XCTestCase {
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-01-3" }?.triggerRadiusMeters, 16)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-3" }?.triggerRadiusMeters, 16)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-4" }?.triggerRadiusMeters, 16)
-        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-8" }?.triggerRadiusMeters, 15)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-8" }?.triggerRadiusMeters, 20)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-9" }?.triggerRadiusMeters, 14)
+        XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-11" }?.triggerRadiusMeters, 20)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-12" }?.triggerRadiusMeters, 20)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-13" }?.triggerRadiusMeters, 16)
         XCTAssertEqual(triggers.first { $0.id == "beacon-hill-trigger-14" }?.triggerRadiusMeters, 15)
@@ -444,6 +445,20 @@ final class NavigationAndProximityTests: XCTestCase {
                 "Unbundled audio: \(file)"
             )
         }
+    }
+
+    func testActiveTourSessionStorePersistsAndClearsCurrentTrigger() throws {
+        let suiteName = "ActiveTourSessionStoreTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
+        defer { defaults.removePersistentDomain(forName: suiteName) }
+        let store = ActiveTourSessionStore(defaults: defaults, key: "test-active-tour")
+        let snapshot = ActiveTourSessionSnapshot(tourID: "beacon-hill", triggerID: "beacon-hill-trigger-8")
+
+        store.save(snapshot)
+        XCTAssertEqual(store.load(), snapshot)
+
+        store.clear()
+        XCTAssertNil(store.load())
     }
 
     func testOnlyConfiguredTourPreviewsResolveToBundledFiles() async throws {

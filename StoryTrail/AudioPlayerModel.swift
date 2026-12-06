@@ -94,6 +94,9 @@ final class AudioPlayerModel: NSObject, ObservableObject, AVAudioPlayerDelegate 
     @Published private(set) var isLoading = false
     @Published private(set) var lastError: String?
 
+    var onTourStopChanged: ((Tour, TourStop) -> Void)?
+    var onTourPlaybackFinished: ((Tour, TourStop) -> Void)?
+
     private var player: AVAudioPlayer?
     private var timer: Timer?
     private var lastNowPlayingSecond = -1
@@ -248,6 +251,9 @@ final class AudioPlayerModel: NSObject, ObservableObject, AVAudioPlayerDelegate 
         currentTour = tour
         currentStop = stop
         playbackMode = mode
+        if mode == .tour {
+            onTourStopChanged?(tour, stop)
+        }
         isPlaying = false
         hasFinished = false
         isLoading = false
@@ -380,6 +386,8 @@ final class AudioPlayerModel: NSObject, ObservableObject, AVAudioPlayerDelegate 
     }
 
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        let finishedTour = currentTour
+        let finishedStop = currentStop
         isPlaying = false
         hasFinished = true
         progress = duration
@@ -387,6 +395,8 @@ final class AudioPlayerModel: NSObject, ObservableObject, AVAudioPlayerDelegate 
         updateNowPlayingInfo()
         if playbackMode == .tour, let next = proximityQueue.popFirst() {
             loadAudio(tour: next.tour, stop: next.stop, mode: .tour, autoplay: true)
+        } else if playbackMode == .tour, let finishedTour, let finishedStop {
+            onTourPlaybackFinished?(finishedTour, finishedStop)
         }
     }
 

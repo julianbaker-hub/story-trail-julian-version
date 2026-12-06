@@ -13,7 +13,8 @@ struct TourMapView: View {
     @EnvironmentObject private var player: AudioPlayerModel
     @EnvironmentObject private var library: TourLibrary
     @EnvironmentObject private var connectivity: ConnectivityModel
-    @StateObject private var location = LocationModel()
+    @EnvironmentObject private var location: LocationModel
+    @EnvironmentObject private var activeTourSession: ActiveTourSession
     @State private var selectedStop: TourStop?
     @State private var position: MapCameraPosition
     @State private var directionTarget: TourStop?
@@ -24,6 +25,7 @@ struct TourMapView: View {
     @State private var playerDockHeight: CGFloat = 160
     @State private var opensDirectionsAfterPlayer = false
     @State private var stopSelectionHapticTrigger = 0
+    @State private var showsEndTourConfirmation = false
 
     init(tour: Tour, startsPlayer: Bool, startingStopID: String? = nil) {
         self.tour = tour
@@ -81,6 +83,24 @@ struct TourMapView: View {
             .presentationDragIndicator(.visible)
             .presentationCornerRadius(TrailShape.card)
         }
+        .overlay {
+            if let completion = activeTourSession.completion, completion.tourID == tour.id {
+                TourCompletionCard(
+                    tourTitle: completion.tourTitle,
+                    onFinish: {
+                        activeTourSession.dismissCompletion()
+                        dismiss()
+                    },
+                    onReplay: {
+                        if let stop = tour.playbackStops.first(where: { $0.id == completion.finalStopID }) {
+                            player.load(tour: tour, stop: stop, autoplay: true)
+                        }
+                        activeTourSession.dismissCompletion()
+                    },
+                    onViewMap: activeTourSession.dismissCompletion
+                )
+            }
+        }
     }
 
     private var playerPresentationDetents: Set<PresentationDetent> {
@@ -121,6 +141,17 @@ struct TourMapView: View {
                         RoundIconButton(systemName: "chevron.left") { dismiss() }
                             .accessibilityLabel("Back to tour")
                             .accessibilityHint("Returns to tour details")
+                        Spacer()
+                        if activeTourSession.isActive(for: tour) {
+                            Button("End Tour") { showsEndTourConfirmation = true }
+                                .font(.trailBody(14, weight: .bold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 18)
+                                .frame(height: 42)
+                                .background(TrailColor.coral, in: Capsule())
+                                .buttonStyle(TrailPressStyle())
+                                .accessibilityHint("Stops location tracking and ends the current tour")
+                        }
                         Spacer()
                         RoundIconButton(systemName: "location") { recenter() }
                             .accessibilityLabel("Recenter map")
@@ -163,53 +194,57 @@ struct TourMapView: View {
         .sensoryFeedback(.impact(weight: .light), trigger: stopSelectionHapticTrigger)
         .onAppear {
             WidgetSnapshotPublisher.activate(tour, in: library.tours, savedIDs: library.savedTourIDs)
-            location.begin(for: tour.playbackStops)
             if startsPlayer {
-                player.load(tour: tour, stop: startingStop, autoplay: false)
+                activeTourSession.start(tour: tour, at: startingStop, player: player, library: library)
             } else if player.currentTour?.id != tour.id {
                 player.load(tour: tour, stop: resumeStop, autoplay: false)
             }
+            location.requestLocation()
         }
         .onChange(of: selectedStop) { _, stop in
             guard let stop else { return }
             guard player.currentTour?.id != tour.id || player.currentStop?.id != stop.id else { return }
             player.load(tour: tour, stop: stop, autoplay: false)
+            activeTourSession.updateCurrentStop(tour: tour, stop: stop)
         }
-        .onChange(of: location.proximityEvent) { _, event in
-            guard let event else { return }
-            let shouldAutoplay = startsPlayer || player.isPlaying
-            let playbackResult = player.handleProximityArrival(
-                tour: tour, stop: event.stop, autoplay: shouldAutoplay)
-            location.resolveProximityEvent(event, accepted: playbackResult.acceptsArrival)
-            guard playbackResult.acceptsArrival else { return }
-            if tour.stops.contains(where: { $0.id == event.stop.id }) {
-                visitedStopIDs.insert(event.stop.id)
-                arrivedStopIDs.insert(event.stop.id)
-                TourProgress.markVisited(stopID: event.stop.id, in: tour.id)
-                WidgetSnapshotPublisher.publish(tours: library.tours, savedIDs: library.savedTourIDs)
+        .onChange(of: activeTourSession.arrival) { _, arrival in
+            guard let arrival, activeTourSession.activeTourID == tour.id else { return }
+            let eventStop = arrival.stop
+            let playbackResult = arrival.result
+            if tour.stops.contains(where: { $0.id == eventStop.id }) {
+                visitedStopIDs.insert(eventStop.id)
+                arrivedStopIDs.insert(eventStop.id)
             }
             withAnimation(reduceMotion ? nil : .default) {
                 switch playbackResult {
                 case .playing:
-                    arrivalMessage = "Playing Stop \(event.stop.number)"
+                    arrivalMessage = "Playing Stop \(eventStop.number)"
                 case .queued:
-                    arrivalMessage = "Stop \(event.stop.number) queued"
+                    arrivalMessage = "Stop \(eventStop.number) queued"
                 case .arrived:
-                    arrivalMessage = "Arrived at Stop \(event.stop.number)"
+                    arrivalMessage = "Arrived at Stop \(eventStop.number)"
                 case .ignoredOutOfSequence:
                     arrivalMessage = nil
                 }
             }
             UIAccessibility.post(
                 notification: .announcement,
-                argument: arrivalAnnouncement(for: event.stop, result: playbackResult),
+                argument: arrivalAnnouncement(for: eventStop, result: playbackResult),
             )
             Task {
                 try? await Task.sleep(for: .seconds(3))
                 withAnimation(reduceMotion ? nil : .default) { arrivalMessage = nil }
             }
         }
-        .onDisappear { location.stop() }
+        .alert("End this tour?", isPresented: $showsEndTourConfirmation) {
+            Button("Keep Touring", role: .cancel) {}
+            Button("End Tour", role: .destructive) {
+                activeTourSession.endTour()
+                dismiss()
+            }
+        } message: {
+            Text("Audio playback and continuous location tracking will stop.")
+        }
         .fullScreenCover(item: $directionTarget) { target in
             DirectionView(tour: tour, target: target, location: location)
         }
@@ -268,6 +303,7 @@ struct TourMapView: View {
     private func choose(_ stop: TourStop) {
         selectedStop = stop
         player.load(tour: tour, stop: stop, autoplay: false)
+        activeTourSession.updateCurrentStop(tour: tour, stop: stop)
         position = .region(
             MKCoordinateRegion(center: stop.coordinate, latitudinalMeters: 700, longitudinalMeters: 700))
     }
@@ -321,6 +357,50 @@ struct TourMapView: View {
                 latitudeDelta: max(0.008, (maxLat - minLat) * 1.6),
                 longitudeDelta: max(0.008, (maxLon - minLon) * 1.6)),
         )
+    }
+}
+
+private struct TourCompletionCard: View {
+    let tourTitle: String
+    let onFinish: () -> Void
+    let onReplay: () -> Void
+    let onViewMap: () -> Void
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.62)
+                .ignoresSafeArea()
+            VStack(spacing: 16) {
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 42, weight: .bold))
+                    .foregroundStyle(TrailColor.green)
+                    .accessibilityHidden(true)
+                Text("Tour Complete")
+                    .font(.trailTitle(28))
+                    .foregroundStyle(TrailColor.ink)
+                Text("You’ve completed \(tourTitle). Location tracking has stopped.")
+                    .font(.trailBody(16))
+                    .foregroundStyle(TrailColor.muted)
+                    .multilineTextAlignment(.center)
+                Button("Finish Tour", action: onFinish)
+                    .font(.trailBody(16, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 50)
+                    .background(TrailColor.green, in: RoundedRectangle(cornerRadius: TrailShape.button))
+                    .buttonStyle(TrailPressStyle())
+                HStack(spacing: 12) {
+                    Button("Replay Last Stop", action: onReplay)
+                    Button("View Tour Map", action: onViewMap)
+                }
+                .font(.trailBody(14, weight: .bold))
+                .foregroundStyle(TrailColor.coral)
+            }
+            .padding(24)
+            .frame(maxWidth: 360)
+            .background(TrailColor.paper, in: RoundedRectangle(cornerRadius: TrailShape.card))
+            .padding(20)
+        }
+        .accessibilityElement(children: .contain)
     }
 }
 
